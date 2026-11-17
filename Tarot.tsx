@@ -579,6 +579,129 @@ export const SPREADS: Spread[] = [
       { key: 'where', label: '会走到哪一步', hint: '我们会走到哪一步', col: 3, row: 4 },
     ],
   },
+  /*
+    第四批。人称照第三批：原图写「我」「你」的保留，「他」「对方」改成「TA」。
+    原图名字都带「牌阵」两个字，四个字以上的去掉，两个字的（思考、追求）留着，和「关系牌阵」一样。
+  */
+  {
+    key: 'inner-drama', name: '内心戏', note: '真实想法 · 维持的目的 · 发展空间 · 6 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'real', label: '真实想法', hint: 'TA 对这段关系的真实想法', col: 2, row: 1 },
+      { key: 'why', label: '维持的目的', hint: 'TA 和我维持现在这种关系的目的', col: 1.5, row: 2 },
+      { key: 'tug', label: '怎样拉扯', hint: 'TA 会怎样继续拉扯', col: 2.5, row: 2 },
+      { key: 'room', label: '发展空间', hint: '这段关系还有没有发展空间', col: 1, row: 3 },
+      { key: 'meaning', label: '关系的意义', hint: '这段关系的意义', col: 2, row: 3 },
+      { key: 'guide', label: '你该怎么做', hint: '你应该怎么做（指引牌）', col: 3, row: 3 },
+    ],
+  },
+  {
+    /* 原图中间一行往右错开半张，右边因此多出半格空，照原图留着 */
+    key: 'clear-mirror', name: '清醒之镜', note: '我真的爱 TA 吗 · 会放下我吗 · 还会联系吗 · 7 张',
+    cols: 4, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'love', label: '真的爱TA吗', hint: '我真的爱 TA 吗', col: 1, row: 1 },
+      { key: 'want', label: '我想要什么', hint: '我想要的到底是什么', col: 2, row: 1 },
+      { key: 'feel', label: '对我的感觉', hint: 'TA 对我的感觉', col: 1.5, row: 2 },
+      { key: 'letgo', label: '会放下我吗', hint: 'TA 会放下我吗', col: 2.5, row: 2 },
+      { key: 'now', label: 'TA的近况', hint: 'TA 的近况如何', col: 3.5, row: 2 },
+      { key: 'contact', label: '还会联系吗', hint: '我们还会有联系吗', col: 1, row: 3 },
+      { key: 'advice', label: '建议', hint: '建议', col: 2, row: 3 },
+    ],
+  },
+  {
+    /* 原图 2–4 共用一个问题「我应该放弃这段感情吗（原因）」，拆成答案 + 两条原因 */
+    key: 'let-go', name: '断舍离', note: 'TA 的想法 · 该放弃吗 · 放弃会更好吗 · 5 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'think', label: '对我的想法', hint: 'TA 目前对我的想法', col: 1, row: 1 },
+      { key: 'quit', label: '该放弃吗', hint: '我应该放弃这段感情吗', col: 1, row: 2 },
+      { key: 'reason1', label: '原因（一）', hint: '该不该放弃，原因之一', col: 2, row: 2 },
+      { key: 'reason2', label: '原因（二）', hint: '该不该放弃，原因之二', col: 3, row: 2 },
+      { key: 'better', label: '放弃会更好吗', hint: '放弃了，我会变得更好吗', col: 3, row: 3 },
+    ],
+  },
+  {
+    key: 'crush-probe', name: 'crush 试探', note: '在意我吗 · 暗示后的反应 · 能否在一起 · 5 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'care', label: '在意我吗', hint: 'TA 在意我吗', col: 1, row: 1 },
+      { key: 'dislike', label: '会反感我吗', hint: 'TA 会反感我吗', col: 3, row: 1 },
+      { key: 'hint', label: '暗示后的反应', hint: '我暗示心意，TA 会有什么反应', col: 1, row: 3 },
+      { key: 'others', label: '对其他异性', hint: 'TA 面对其他异性的态度', col: 3, row: 3 },
+      { key: 'together', label: '能否在一起', hint: '我们能不能在一起', col: 2, row: 2 },
+    ],
+  },
+  {
+    key: 'thinking', name: '思考牌阵', note: '在想我吗 · 不找我的原因 · 关系走向 · 6 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'miss', label: '在想我吗', hint: 'TA 在想我吗', col: 1.5, row: 1 },
+      { key: 'wait', label: '在等我找吗', hint: 'TA 在等我去找 TA 吗', col: 2.5, row: 1 },
+      { key: 'attitude', label: '对我的态度', hint: 'TA 对我的态度', col: 1, row: 2 },
+      { key: 'silent', label: '不找我的原因', hint: 'TA 不来找我的原因', col: 2, row: 2 },
+      { key: 'todo', label: '我该怎么做', hint: '我该怎么做', col: 1.5, row: 3 },
+      { key: 'trend', label: '关系走向', hint: '这段关系的走向', col: 2.5, row: 3 },
+    ],
+  },
+  {
+    /* 有一版原图把右下那张也写成「5.指引牌」，是笔误；另一版写的是「4.如何行动」，照那版，正好接上 3「应该行动吗」 */
+    key: 'chase', name: '追求牌阵', note: '喜欢的类型 · 该行动吗 · 如何行动 · 5 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'think', label: '对我的想法', hint: 'TA 对我的想法', col: 2, row: 1 },
+      { key: 'type', label: '喜欢的类型', hint: 'TA 喜欢的类型', col: 3, row: 1 },
+      { key: 'act', label: '该行动吗', hint: '我应该行动吗', col: 2, row: 3 },
+      { key: 'how', label: '如何行动', hint: '我该怎么行动', col: 3, row: 3 },
+      { key: 'guide', label: '指引', hint: '指引牌', col: 1, row: 2 },
+    ],
+  },
+  /*
+    第五批。模糊关系、视奸阵还是感情题；事业 · 跳槽是第一个不问感情的牌阵。
+  */
+  {
+    /*
+      原图 5–7 三张共用一个问题「我们到底是什么关系」，和暧昧滤镜一样按从左到右拆开：
+      表面上 · 实际上 · 会变成什么。上面两行在原图里夹在下排三张之间，用半格摆。
+    */
+    key: 'blurry', name: '模糊关系', note: 'TA 眼中的我 · 承认吗 · 到底什么关系 · 7 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'seen', label: 'TA眼中的我', hint: '在 TA 眼里我是什么样', col: 1.5, row: 1 },
+      { key: 'friends', label: '朋友面前的我', hint: 'TA 跟朋友是怎么描述我的', col: 2.5, row: 1 },
+      { key: 'admit', label: '承认关系吗', hint: 'TA 承认我们的关系吗', col: 1.5, row: 2 },
+      { key: 'play', label: '在戏弄我吗', hint: 'TA 是不是在戏弄我', col: 2.5, row: 2 },
+      { key: 'surface', label: '表面的关系', hint: '我们到底是什么关系：表面上看', col: 1, row: 3 },
+      { key: 'real', label: '真实的关系', hint: '我们到底是什么关系：实际上是什么', col: 2, row: 3 },
+      { key: 'become', label: '会变成什么', hint: '我们到底是什么关系：接下来会变成什么', col: 3, row: 3 },
+    ],
+  },
+  {
+    key: 'lurk', name: '视奸阵', note: '想起我多少 · 没联系的原因 · 情感状态 · 5 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'often', label: '想起我的频率', hint: 'TA 最近想起我的频率', col: 2, row: 1 },
+      { key: 'mood', label: '想起我时', hint: 'TA 想起我时的心情和内容', col: 1, row: 2 },
+      { key: 'curious', label: '好奇和关注', hint: 'TA 最近对我的好奇和关注程度', col: 3, row: 2 },
+      { key: 'silent', label: '没联系的原因', hint: 'TA 最近没有联系我的原因', col: 1, row: 3 },
+      { key: 'state', label: '近期情感状态', hint: 'TA 近期的情感状态', col: 3, row: 3 },
+    ],
+  },
+  {
+    /*
+      原图第 3 张单独在上面，落在第 2、3 张之间，用半格；下排四张从左到右是 1、2、4、5。
+      原图第 2 张写「我拥有什么 / 我该做什么」，牌位名放「我该做什么」，提示里两句都留。
+    */
+    key: 'career-switch', name: '事业 · 跳槽', note: '更好的工作 · 新环境 · 结果 · 5 张',
+    cols: 4, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'better', label: '更好的工作', hint: '我将有一个更好的工作吗', col: 1, row: 2 },
+      { key: 'todo', label: '我该做什么', hint: '我拥有什么、我该做什么', col: 2, row: 2 },
+      { key: 'problem', label: '遇到的问题', hint: '我将经历什么问题', col: 2.5, row: 1 },
+      { key: 'newplace', label: '新环境', hint: '我可以期盼一个新环境的到来吗', col: 3, row: 2 },
+      { key: 'result', label: '结果', hint: '跳槽的结果', col: 4, row: 2 },
+    ],
+  },
 ];
 
 const PRESET_QUESTIONS = [
