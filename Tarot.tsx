@@ -992,7 +992,7 @@ export const SPREADS: Spread[] = [
   {
     /*
       原图第 3、5 张都写「最终结果」，是笔误。第 3 张夹在「收入机会」和「破财因素」中间，
-      先放「理财建议」，等 Jane 定。⚠️ 牌位名在一个牌阵里不能重名：parseReading 靠它切解读。
+      Jane 定成「理财建议」。⚠️ 牌位名在一个牌阵里不能重名：parseReading 靠它切解读。
     */
     key: 'star-money', name: '五角星财运', note: '当前财务 · 收入机会 · 破财因素 · 5 张',
     group: 'career',
