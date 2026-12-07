@@ -79,11 +79,23 @@ export interface SpreadPos {
   cross?: boolean;
 }
 
+export type SpreadGroup = 'basic' | 'love' | 'fortune' | 'career';
+
+/** 牌阵多到 60 多个以后，一整片按钮找不到想要的，按问的事情分组 */
+const SPREAD_GROUPS: { key: SpreadGroup; name: string }[] = [
+  { key: 'basic', name: '基础' },
+  { key: 'love', name: '感情' },
+  { key: 'fortune', name: '运势' },
+  { key: 'career', name: '事业财运' },
+];
+
 export interface Spread {
   key: string;
   name: string;
   /** 选牌阵时那一行说明 */
   note: string;
+  /** 选牌阵那一屏按这个分组，见 SPREAD_GROUPS。不写就是感情 */
+  group?: SpreadGroup;
   cols: number;
   rows: number;
   card: CardSize;
@@ -150,6 +162,7 @@ function SpreadShape({ spread, on }: { spread: Spread; on: boolean }) {
 export const SPREADS: Spread[] = [
   {
     key: 'one', name: '一张牌', note: '一个问题，一张牌',
+    group: 'basic',
     cols: 1, rows: 1, colWidth: 210, card: 'lg',
     positions: [
       { key: 'now', label: '此刻', hint: '你问的这件事，现在是什么样', col: 1, row: 1 },
@@ -157,6 +170,7 @@ export const SPREADS: Spread[] = [
   },
   {
     key: 'three', name: '三张牌', note: '起因 · 现状 · 走向',
+    group: 'basic',
     cols: 3, rows: 1, colWidth: 150, card: 'md',
     positions: [
       { key: 'past', label: '起因', hint: '这段关系是怎么走到今天的', col: 1, row: 1 },
@@ -171,6 +185,7 @@ export const SPREADS: Spread[] = [
       而这个牌阵正好有「你」和「TA」两个独立位置。通用牌阵没有这个性质。
     */
     key: 'love', name: '关系牌阵', note: '你 · TA · 你们之间 · 挡在中间的 · 走向',
+    group: 'basic',
     cols: 3, rows: 3, colWidth: 140, card: 'md',
     positions: [
       { key: 'me', label: '你', hint: '你在这段关系里是什么状态', col: 1, row: 1 },
@@ -188,6 +203,7 @@ export const SPREADS: Spread[] = [
       左边三列是十字，第四列是竖着那根「杖」。
     */
     key: 'celtic', name: '凯尔特十字', note: '10 张 · 完整牌阵，手机上牌会比较小',
+    group: 'basic',
     cols: 4, rows: 4, colWidth: 106, card: 'sm',
     positions: [
       { key: 'now', label: '现况', hint: '事情现在的样子', col: 2, row: 2 },
@@ -693,6 +709,7 @@ export const SPREADS: Spread[] = [
       原图第 2 张写「我拥有什么 / 我该做什么」，牌位名放「我该做什么」，提示里两句都留。
     */
     key: 'career-switch', name: '事业 · 跳槽', note: '更好的工作 · 新环境 · 结果 · 5 张',
+    group: 'career',
     cols: 4, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
     positions: [
       { key: 'better', label: '更好的工作', hint: '我将有一个更好的工作吗', col: 1, row: 2 },
@@ -700,6 +717,304 @@ export const SPREADS: Spread[] = [
       { key: 'problem', label: '遇到的问题', hint: '我将经历什么问题', col: 2.5, row: 1 },
       { key: 'newplace', label: '新环境', hint: '我可以期盼一个新环境的到来吗', col: 3, row: 2 },
       { key: 'result', label: '结果', hint: '跳槽的结果', col: 4, row: 2 },
+    ],
+  },
+  /*
+    第六批（2026-12-08），23 个。原图里位置是斜着错开半行的，就近落到整行上（行不支持半格）。
+    前三批里已经有的（真心表露、暧昧滤镜、两个情感单向状态、思考、追求、crush 试探、断舍离、
+    清醒之镜、内心戏、模糊关系、视奸阵、事业 · 跳槽）这次又收到一遍，问题和排法都一样，没有重复加。
+    恋爱寻踪收到的是另一版问题，按惯例叫 2.0。
+  */
+  {
+    key: 'cold-why', name: '为什么对我冷淡', note: '冷淡的理由 · 持续多久 · 关系发展 · 4 张',
+    cols: 4, rows: 1, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'reason', label: '理由是', hint: 'TA 对我冷淡的理由', col: 1, row: 1 },
+      { key: 'think', label: 'TA怎么想的', hint: 'TA 心里是怎么想的', col: 2, row: 1 },
+      { key: 'last', label: '持续多久', hint: '这种冷淡会持续多久', col: 3, row: 1 },
+      { key: 'develop', label: '关系发展', hint: '这段关系接下来会怎么发展', col: 4, row: 1 },
+    ],
+  },
+  {
+    key: 'hurt', name: '我伤 TA 心了吗', note: '伤到了吗 · 恨我吗 · 能修复吗 · 4 张',
+    cols: 4, rows: 1, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'hurt', label: '伤到了吗', hint: '我是不是伤到 TA 了', col: 1, row: 1 },
+      { key: 'hate', label: 'TA恨我吗', hint: 'TA 恨我吗', col: 2, row: 1 },
+      { key: 'think', label: '如何想我', hint: 'TA 现在怎么想我', col: 3, row: 1 },
+      { key: 'repair', label: '能修复吗', hint: '这段关系还能修复吗', col: 4, row: 1 },
+    ],
+  },
+  {
+    key: 'online-love', name: '网恋能走下去吗', note: '真实想法 · 会见面吗 · 走向 · 4 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'real', label: 'TA的真实想法', hint: 'TA 对这段网恋的真实想法', col: 2, row: 1 },
+      { key: 'impression', label: '第一印象', hint: 'TA 对我的第一印象', col: 1, row: 2 },
+      { key: 'meet', label: '会见面吗', hint: 'TA 会跟我见面吗', col: 3, row: 2 },
+      { key: 'trend', label: '感情的走向', hint: '这段感情的走向', col: 2, row: 3 },
+    ],
+  },
+  {
+    key: 'crush-found', name: '暗恋被发现了吗', note: 'TA 知道吗 · 该表白吗 · 成功概率 · 4 张',
+    cols: 2, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'know', label: 'TA知道吗', hint: 'TA 知道我暗恋 TA 吗', col: 1, row: 1 },
+      { key: 'think', label: '对我的想法', hint: 'TA 对我的想法', col: 2, row: 1 },
+      { key: 'confess', label: '该去表白吗', hint: '我该不该去表白', col: 1, row: 2 },
+      { key: 'chance', label: '成功的概率', hint: '表白成功的概率', col: 2, row: 2 },
+    ],
+  },
+  {
+    key: 'after-fight', name: '吵架后 TA 的内心', note: '怎么看这次吵架 · 新欢 · 会和好吗 · 5 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'view', label: '怎么看吵架', hint: 'TA 如何看待这次吵架', col: 1, row: 1 },
+      { key: 'new', label: '想找新欢吗', hint: 'TA 想找新欢了吗', col: 1.5, row: 3 },
+      { key: 'think', label: '对我的想法', hint: 'TA 现在对我的想法', col: 2, row: 2 },
+      { key: 'now', label: '此刻在干嘛', hint: '这个时间点 TA 在干嘛', col: 3, row: 2 },
+      { key: 'makeup', label: '会找我和好吗', hint: 'TA 会来找我和好吗', col: 2.5, row: 3 },
+    ],
+  },
+  {
+    key: 'my-charm', name: '我吸引 TA 的点', note: '吸引在哪 · 程度 · 会腻吗 · 4 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'what', label: '吸引TA的地方', hint: '我吸引 TA 的地方', col: 2, row: 1 },
+      { key: 'degree', label: '吸引的程度', hint: '我吸引 TA 的程度', col: 1, row: 2 },
+      { key: 'bored', label: '会对我腻吗', hint: 'TA 会对我腻吗', col: 2, row: 3 },
+      { key: 'how', label: '怎么被迷住的', hint: 'TA 是怎么被我迷住的', col: 3, row: 2 },
+    ],
+  },
+  {
+    key: 'heart-ache', name: '心疼我的瞬间', note: '哪个瞬间 · 爱意程度 · 是真心吗 · 4 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'moment', label: '是哪个瞬间', hint: 'TA 心疼我的是哪个瞬间', col: 2.5, row: 1 },
+      { key: 'thought', label: '那一刻的想法', hint: '在那个瞬间 TA 的想法', col: 1, row: 2 },
+      { key: 'love', label: '爱意程度', hint: 'TA 对我的爱意程度', col: 3, row: 2 },
+      { key: 'sincere', label: '是真心的吗', hint: 'TA 的心疼是真心的吗', col: 1.5, row: 3 },
+    ],
+  },
+  {
+    key: 'refuse-flirt', name: '会为我拒绝暧昧吗', note: '有人喜欢 TA 吗 · 会不会拒绝 · 4 张',
+    cols: 3, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'others', label: '有人喜欢TA吗', hint: '身边有没有异性喜欢 TA', col: 2, row: 1 },
+      { key: 'refuse', label: '会不会拒绝', hint: 'TA 会不会为我拒绝暧昧', col: 1, row: 2 },
+      { key: 'think', label: '对我的想法', hint: 'TA 对我的想法', col: 2, row: 2 },
+      { key: 'weak', label: 'TA抗拒不了的', hint: 'TA 抗拒不了的点', col: 3, row: 2 },
+    ],
+  },
+  {
+    /* 和「恋爱寻踪」同名，问题是另一版，按惯例叫 2.0 */
+    key: 'love-trace2', name: '恋爱寻踪 2.0', note: '是否喜欢 · 和别人聊吗 · 会在一起吗 · 6 张',
+    cols: 2, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'plan', label: '对我的打算', hint: 'TA 对我的打算', col: 1, row: 1 },
+      { key: 'like', label: '是否喜欢我', hint: 'TA 是否喜欢我', col: 2, row: 1 },
+      { key: 'intent', label: '目的和意图', hint: 'TA 的目的 / 意图', col: 1, row: 2 },
+      { key: 'date', label: '想跟我谈吗', hint: 'TA 想跟我谈恋爱吗', col: 2, row: 2 },
+      { key: 'others', label: '和别人聊吗', hint: 'TA 有没有跟别人聊', col: 1, row: 3 },
+      { key: 'together', label: '会在一起吗', hint: '我们会在一起吗', col: 2, row: 3 },
+    ],
+  },
+  {
+    key: 'deep-bond', name: '深度关系', note: '表面和深层感受 · 3 个月 · 半年以后 · 6 张',
+    cols: 3, rows: 4, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'surface', label: '表面感受', hint: 'TA 的表面感受', col: 2, row: 1 },
+      { key: 'deep', label: '深层感受', hint: 'TA 的深层感受', col: 1, row: 2 },
+      { key: 'conflict', label: '隐藏的矛盾', hint: '这段关系隐藏的矛盾', col: 3, row: 2 },
+      { key: 'short', label: '三个月内', hint: '关系的短期发展（3 个月内）', col: 2, row: 3 },
+      { key: 'attitude', label: '之后的态度', hint: 'TA 之后的行为和态度', col: 1, row: 4 },
+      { key: 'long', label: '半年以后', hint: '关系的长期模式（6 个月以上）', col: 3, row: 4 },
+    ],
+  },
+  {
+    /* 原图两边的牌比中线低半行，这里和中线对齐：一行一张 + 三行三张 */
+    key: 'ex-lurk', name: '视奸前任', note: '现状 · 后悔吗 · 想重逢吗 · 走向 · 10 张',
+    cols: 3, rows: 4, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'now', label: 'TA的现状', hint: 'TA 的现状', col: 2, row: 1 },
+      { key: 'peach', label: '有无桃花', hint: 'TA 有没有桃花 / 新对象', col: 1, row: 2 },
+      { key: 'love', label: '感情现状', hint: 'TA 目前的感情现状', col: 3, row: 2 },
+      { key: 'lurk', label: '在视奸我吗', hint: 'TA 有没有在视奸我', col: 2, row: 2 },
+      { key: 'regret', label: '后悔分开吗', hint: 'TA 是否后悔和我分开', col: 1, row: 3 },
+      { key: 'expect', label: '期待的关系', hint: 'TA 期待和我是什么关系', col: 3, row: 3 },
+      { key: 'reunite', label: '想重逢吗', hint: 'TA 是否想和我重逢', col: 2, row: 3 },
+      { key: 'think', label: '对我的想法', hint: 'TA 目前对我的想法', col: 1, row: 4 },
+      { key: 'still', label: '还喜欢我吗', hint: 'TA 是否还喜欢着我', col: 3, row: 4 },
+      { key: 'trend', label: '关系走向', hint: '这段关系的走向', col: 2, row: 4 },
+    ],
+  },
+  {
+    key: 'prospect', name: '关系前景', note: '你的看法 · TA 的看法 · 现状 · 未来 · 4 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'me', label: '你的看法', hint: '你对这段关系的看法', col: 1, row: 2 },
+      { key: 'other', label: 'TA的看法', hint: 'TA 对这段关系的看法', col: 3, row: 2 },
+      { key: 'now', label: '关系现状', hint: '这段关系现在的状态', col: 2, row: 1 },
+      { key: 'future', label: '未来发展', hint: '这段关系未来的发展', col: 2, row: 3 },
+    ],
+  },
+  {
+    key: 'self-love', name: '自恋牌阵', note: '有人暗恋我吗 · 怎样更受欢迎 · 4 张',
+    cols: 3, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'looks', label: '我太好看了吗', hint: '我是不是长得太帅 / 太美了', col: 2, row: 1 },
+      { key: 'crush', label: '有人暗恋我吗', hint: '有没有人暗恋我', col: 2, row: 2 },
+      { key: 'why', label: '暗恋我的原因', hint: '对方暗恋我 / 没人暗恋我的原因', col: 1, row: 2 },
+      { key: 'more', label: '怎样更受欢迎', hint: '怎样做才能让更多人暗恋我', col: 3, row: 2 },
+    ],
+  },
+  {
+    key: 'sincere-check', name: '真心辨认', note: 'TA 对你是否付出了真心 · 5 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'degree', label: '真心程度', hint: 'TA 的真心程度', col: 1, row: 1 },
+      { key: 'judge', label: '对你的评价', hint: 'TA 对你的评价', col: 1.5, row: 2 },
+      { key: 'unsaid', label: '不敢说的话', hint: 'TA 不敢对你说的话', col: 3, row: 1 },
+      { key: 'future', label: '未来会真心吗', hint: 'TA 未来会对我真心吗', col: 3, row: 2 },
+      { key: 'plan', label: '实际的打算', hint: 'TA 实际的想法和打算', col: 2, row: 3 },
+    ],
+  },
+  {
+    key: 'daily', name: '每日牌阵', note: '今天想我了吗 · 接触新人吗 · 4 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'miss', label: '今天想我了吗', hint: 'TA 今天有没有想我', col: 1, row: 1 },
+      { key: 'new', label: '接触新人吗', hint: 'TA 今天有没有接触新的人', col: 2, row: 2 },
+      { key: 'state', label: '一天的状态', hint: 'TA 这一天的状态', col: 3, row: 3 },
+      { key: 'what', label: '想我时想什么', hint: 'TA 想我的时候在想什么', col: 3, row: 1 },
+    ],
+  },
+  {
+    /*
+      原图最下面一排标的是「18 · 16 · 18」，少了 17，左边那张应该是 17。
+      三张共用「未来发展」，和暧昧滤镜一样拆成近期 · 中期 · 最后。
+      18 张是目前最多的，四列六行，手机上牌会比较小。
+    */
+    key: 'eighteen', name: '十八个脚印', note: '18 张 · 爱情友情暧昧冷战都适用，手机上要往下滑',
+    cols: 4, rows: 6, colWidth: 92, lgColWidth: 120, card: 'sm',
+    positions: [
+      { key: 'mine', label: '你的看法', hint: '你对这段关系的看法', col: 1.5, row: 1 },
+      { key: 'theirs', label: 'TA的看法', hint: 'TA 对这段关系的看法', col: 3.5, row: 1 },
+      { key: 'now', label: '关系现状', hint: '关系目前的状态', col: 2.5, row: 1 },
+      { key: 'block', label: '之间的阻碍', hint: '你们之间的阻碍', col: 2.5, row: 2 },
+      { key: 'advice', label: '建议', hint: '给你的建议', col: 2.5, row: 3 },
+      { key: 'myhope', label: '你的期待', hint: '你对关系未来的期待', col: 1.5, row: 3 },
+      { key: 'theirhope', label: 'TA的期待', hint: 'TA 对关系未来的期待', col: 3.5, row: 3 },
+      { key: 'mychange', label: '你会改变吗', hint: '你是否会做出改变', col: 1, row: 4 },
+      { key: 'onme', label: '对你的影响', hint: '这段关系对你的影响', col: 2, row: 4 },
+      { key: 'theirchange', label: 'TA会改变吗', hint: 'TA 是否会做出改变', col: 4, row: 4 },
+      { key: 'onthem', label: '对TA的影响', hint: '这段关系对 TA 的影响', col: 3, row: 4 },
+      { key: 'myview', label: '你眼中的TA', hint: '你对 TA 的真实评价', col: 1, row: 5 },
+      { key: 'theirview', label: 'TA眼中的你', hint: 'TA 对你的真实评价', col: 4, row: 5 },
+      { key: 'mystate', label: '你的状态', hint: '你目前的感情状态', col: 2, row: 5 },
+      { key: 'theirstate', label: 'TA的状态', hint: 'TA 目前的感情状态', col: 3, row: 5 },
+      { key: 'near', label: '近期发展', hint: '未来发展：近期', col: 2.5, row: 6 },
+      { key: 'mid', label: '中期发展', hint: '未来发展：再往后', col: 1.5, row: 6 },
+      { key: 'far', label: '最后走向', hint: '未来发展：最后会走到哪', col: 3.5, row: 6 },
+    ],
+  },
+  {
+    /* 原图右边一竖排三张（11–13）比左边错开半行，这里和左边的行对齐 */
+    key: 'big-lurk', name: '大视奸 TA', note: '事业 · 爱情 · 家庭 · 想重逢吗 · 13 张',
+    cols: 4, rows: 4, colWidth: 92, lgColWidth: 120, card: 'sm',
+    positions: [
+      { key: 'career', label: '事业学业', hint: 'TA 的事业 / 学业', col: 2, row: 1 },
+      { key: 'inner', label: '内心状况', hint: 'TA 的内心状况', col: 2, row: 2 },
+      { key: 'love', label: 'TA的爱情', hint: 'TA 的爱情', col: 1, row: 2 },
+      { key: 'friends', label: 'TA的友情', hint: 'TA 的友情', col: 3, row: 2 },
+      { key: 'family', label: '家庭情况', hint: 'TA 的家庭情况', col: 2, row: 3 },
+      { key: 'health', label: '身体情况', hint: 'TA 的身体情况', col: 1, row: 3 },
+      { key: 'social', label: '人际关系', hint: 'TA 的人际关系', col: 3, row: 3 },
+      { key: 'outside', label: '外界的评价', hint: '外界对 TA 的评价', col: 1, row: 4 },
+      { key: 'expect', label: '期待的发展', hint: 'TA 期待和你怎样发展', col: 3, row: 4 },
+      { key: 'view', label: '对你的看法', hint: 'TA 对你的看法', col: 2, row: 4 },
+      { key: 'reunite', label: '想重逢吗', hint: 'TA 是否想要和你重逢', col: 4, row: 2 },
+      { key: 'block', label: '隐藏的阻碍', hint: '关系发展中隐藏的阻碍', col: 4, row: 3 },
+      { key: 'result', label: '结果与建议', hint: '长期的结果与建议', col: 4, row: 4 },
+    ],
+  },
+  {
+    key: 'hidden-feel', name: '隐秘情愫', note: '暧昧 · 断联 · 有隔阂 · TA 没说出口的 · 6 张',
+    cols: 3, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'seen', label: 'TA眼中的你', hint: 'TA 眼中的你', col: 1, row: 1 },
+      { key: 'moment', label: '最难忘的瞬间', hint: 'TA 和你相处最难忘的瞬间', col: 2, row: 1 },
+      { key: 'regret', label: '隐藏的遗憾', hint: 'TA 对你隐藏的遗憾', col: 3, row: 1 },
+      { key: 'worry', label: '顾虑与不安', hint: 'TA 不敢对你说的顾虑与不安', col: 1, row: 2 },
+      { key: 'expect', label: '真正的期待', hint: 'TA 对你真正的期待', col: 2, row: 2 },
+      { key: 'words', label: '最想说的话', hint: 'TA 最想亲口告诉你的话', col: 3, row: 2 },
+    ],
+  },
+  {
+    key: 'cant-let-go', name: '放不下', note: '真的爱 TA 吗 · TA 放下了吗 · 还会联系吗 · 6 张',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'love', label: '真的爱TA吗', hint: '我的想法：我真的爱 TA 吗', col: 1.5, row: 1 },
+      { key: 'want', label: '我真正想要的', hint: '我真正想要的是什么', col: 2.5, row: 1 },
+      { key: 'feel', label: 'TA对我的感觉', hint: 'TA 对我的感觉', col: 1, row: 2 },
+      { key: 'letgo', label: 'TA放下我了吗', hint: 'TA 放下我了吗', col: 3, row: 2 },
+      { key: 'recent', label: 'TA最近怎样', hint: 'TA 最近怎么样', col: 1.5, row: 3 },
+      { key: 'contact', label: '还会联系吗', hint: '我们还会联系吗', col: 2.5, row: 3 },
+    ],
+  },
+  /* 以下两个是运势，不问感情 */
+  {
+    key: 'month-review', name: '这个月过得如何', note: '顺心 · 不开心 · 该调整的 · 4 张',
+    group: 'fortune',
+    cols: 2, rows: 2, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'good', label: '顺心的事', hint: '这个月顺心的事', col: 1, row: 1 },
+      { key: 'bad', label: '不开心的事', hint: '这个月不开心的事', col: 2, row: 1 },
+      { key: 'adjust', label: '我该调整的', hint: '我该调整的地方', col: 1, row: 2 },
+      { key: 'overall', label: '整体概括', hint: '这个月的整体概括', col: 2, row: 2 },
+    ],
+  },
+  {
+    key: 'monthly', name: '月运牌阵', note: '感情 · 事业 · 人际 · 财运 · 7 张',
+    group: 'fortune',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'start', label: '月初状态', hint: '这个月月初的状态', col: 2, row: 1 },
+      { key: 'love', label: '感情桃花', hint: '本月感情 / 桃花', col: 1, row: 2 },
+      { key: 'work', label: '学业事业', hint: '本月学业 / 事业', col: 3, row: 2 },
+      { key: 'people', label: '人际关系', hint: '本月人际关系', col: 1, row: 3 },
+      { key: 'money', label: '本月财运', hint: '本月财运', col: 3, row: 3 },
+      { key: 'end', label: '月底状态', hint: '这个月月底的状态', col: 2, row: 3 },
+      { key: 'advice', label: '本月建议', hint: '本月的建议', col: 2, row: 2 },
+    ],
+  },
+  /* 以下两个是事业财运 */
+  {
+    /*
+      原图第 3、5 张都写「最终结果」，是笔误。第 3 张夹在「收入机会」和「破财因素」中间，
+      Jane 定成「理财建议」。⚠️ 牌位名在一个牌阵里不能重名：parseReading 靠它切解读。
+    */
+    key: 'star-money', name: '五角星财运', note: '当前财务 · 收入机会 · 破财因素 · 5 张',
+    group: 'career',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'now', label: '当前财务', hint: '当前的财务情况', col: 2, row: 1 },
+      { key: 'income', label: '收入机会', hint: '收入的机会', col: 3, row: 2 },
+      { key: 'advice', label: '理财建议', hint: '我该怎么打理钱', col: 2.5, row: 3 },
+      { key: 'loss', label: '破财因素', hint: '让我破财的因素', col: 1.5, row: 3 },
+      { key: 'result', label: '最终结果', hint: '财运的最终结果', col: 1, row: 2 },
+    ],
+  },
+  {
+    key: 'career', name: '事业牌阵', note: '现状 · 机遇 · 阻碍 · 成功概率 · 5 张',
+    group: 'career',
+    cols: 3, rows: 3, colWidth: 100, lgColWidth: 130, card: 'md',
+    positions: [
+      { key: 'now', label: '你的现状', hint: '你在事业上的现状', col: 1, row: 1 },
+      { key: 'chance', label: '当前机遇', hint: '当前的机遇', col: 2, row: 2 },
+      { key: 'success', label: '成功概率', hint: '成功的概率', col: 3, row: 1 },
+      { key: 'block', label: '当下阻碍', hint: '当下的阻碍', col: 1, row: 3 },
+      { key: 'result', label: '最终结果', hint: '最终的结果', col: 3, row: 3 },
     ],
   },
 ];
@@ -1573,8 +1888,11 @@ export default function Tarot({
               <h3 className="text-center font-serif text-[20px] font-semibold text-paper sm:text-[24px]">
                 要看几张？
               </h3>
-              <div className="mt-5 grid grid-cols-2 gap-2">
-                {SPREADS.map(sp => {
+              {SPREAD_GROUPS.map(g => (
+              <div key={g.key} className="mt-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/55">{g.name}</p>
+              <div className="mt-2.5 grid grid-cols-2 gap-2">
+                {SPREADS.filter(sp => (sp.group ?? 'love') === g.key).map(sp => {
                   const on = sp.key === spreadKey;
                   return (
                     <button
@@ -1596,6 +1914,8 @@ export default function Tarot({
                   );
                 })}
               </div>
+              </div>
+              ))}
             </div>
 
             {/*
