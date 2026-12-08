@@ -397,6 +397,8 @@ export const SPREADS: Spread[] = [
       照原图：左边一竖是 TA 的（犹豫 / 阻力 / 留恋），右边一竖是你的，
       中间上下是「影响了 TA / 影响了你」，两张看法夹在正中，底下三张收尾。
       四列加半格：「影响了TA」「是否真诚」落在正中间（2.5），底下三张错开半格。
+      抽牌顺序照 12-08 收到的原图编号：5 TA的犹豫、6 你的留恋、7 TA的留恋、8 你的犹豫。
+      原图 9 / 10 比 5、7 / 6、8 更靠外，这里同一列上下排，行不支持再往外错。
     */
     key: 'repair', name: '感情修复', note: '双方的犹豫 · 阻力 · 留恋 · 13 张',
     cols: 4, rows: 4, colWidth: 100, lgColWidth: 130, card: 'md',
@@ -405,10 +407,10 @@ export const SPREADS: Spread[] = [
       { key: 'myview', label: '你的看法', hint: '你怎么看待这段感情', col: 3, row: 2 },
       { key: 'theirinfl', label: '影响了TA', hint: '这段感情影响了 TA 什么', col: 2.5, row: 1 },
       { key: 'myinfl', label: '影响了你', hint: '这段感情影响了你什么', col: 2.5, row: 3 },
-      { key: 'myhesitate', label: '你的犹豫', hint: '你对这段感情犹豫在哪里', col: 4, row: 1 },
       { key: 'theirhesitate', label: 'TA的犹豫', hint: 'TA 对这段感情犹豫在哪里', col: 1, row: 1 },
-      { key: 'theirstay', label: 'TA的留恋', hint: 'TA 对这段感情留恋什么', col: 1, row: 3 },
       { key: 'mystay', label: '你的留恋', hint: '你对这段感情留恋什么', col: 4, row: 3 },
+      { key: 'theirstay', label: 'TA的留恋', hint: 'TA 对这段感情留恋什么', col: 1, row: 3 },
+      { key: 'myhesitate', label: '你的犹豫', hint: '你对这段感情犹豫在哪里', col: 4, row: 1 },
       { key: 'theirpush', label: 'TA的阻力', hint: '是什么阻力让 TA 想放弃这段感情', col: 1, row: 2 },
       { key: 'mypush', label: '你的阻力', hint: '是什么阻力让你想放弃这段感情', col: 4, row: 2 },
       { key: 'fix', label: '如何修复', hint: '这段感情要怎么修复', col: 1.5, row: 4 },
